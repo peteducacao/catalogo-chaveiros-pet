@@ -1,5 +1,5 @@
 /* Shell estático do catálogo PET. Produtos e disponibilidade seguem on-line. */
-const CACHE='pet-catalogo-shell-v9';
+const CACHE='pet-catalogo-shell-v10';
 const SHELL=[
   './index.html','./catalogo.html','./contato.html',
   './assets/catalog-v57.css','./assets/catalog-modern-v70.css',
@@ -7,7 +7,7 @@ const SHELL=[
   './assets/pwa-install.css','./assets/pwa-install.js',
   './assets/pwa-splash.css','./assets/pwa-splash.js',
   './assets/logo-pet.svg','./assets/favicon.svg',
-  './assets/pwa-icon.svg','./assets/catalogo-180-v3.png','./assets/catalogo-192-v3.png','./assets/catalogo-512-v3.png','./assets/catalogo-maskable-192-v3.png','./assets/catalogo-maskable-512-v3.png',
+  './assets/pwa-icon.svg','./assets/pwa-icon.svg?v=6','./assets/catalogo-splash-mark.svg?v=6','./assets/pwa-splash.css?v=6','./assets/favicon.svg?v=6','./manifest.webmanifest?v=6','./assets/catalogo-180-v4.png','./assets/catalogo-192-v4.png','./assets/catalogo-512-v4.png','./assets/catalogo-maskable-192-v4.png','./assets/catalogo-maskable-512-v4.png',
   './manifest.webmanifest'
 ];
 self.addEventListener('install',event=>{

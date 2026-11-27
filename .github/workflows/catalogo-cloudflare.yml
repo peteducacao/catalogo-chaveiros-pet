@@ -8,6 +8,9 @@ on:
       - "tests/dashboard-v2.test.mjs"
       - "tests/photo-security.test.mjs"
       - "assets/**"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "scripts/render-pwa-icons.py"
       - "*.html"
       - "data/**"
       - ".github/workflows/catalogo-cloudflare.yml"
@@ -46,6 +49,13 @@ jobs:
           node --check cloudflare/build.mjs
           node --check cloudflare/configure-db.mjs
           node --test tests/cloudflare-api.test.mjs tests/dashboard-v2.test.mjs tests/photo-security.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Renderizar ícones PWA da versão atual
+        run: |
+          pip install cairosvg pillow
+          python scripts/render-pwa-icons.py
       - name: Montar cópia do site para Cloudflare e guardar seed de migração
         run: node cloudflare/build.mjs
       - name: Validar scripts da cópia publicada

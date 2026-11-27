@@ -1,14 +1,17 @@
-/* Abertura personalizada do PWA: composição aprovada, desenhada em CSS e SVG nítido. */
-.pet-splash{position:fixed;inset:0;z-index:2147483000;display:none;overflow:hidden;place-items:center;background:#fcf8f2;color:#092d50;pointer-events:auto;isolation:isolate}
+/* Identidade aprovada: chaveiro vetorial, ondas roxas e três pontos pulsantes. */
+.pet-splash{position:fixed;inset:0;z-index:2147483000;display:none;overflow:hidden;place-items:center;background:linear-gradient(150deg,#9420eb 0%,#6500ad 46%,#390067 100%);color:#fff;pointer-events:auto;isolation:isolate}
 .pet-splash.is-visible{display:grid}
-.pet-splash::before{content:"";position:absolute;left:-17vw;top:-14vh;width:min(88vw,530px);height:min(42vh,400px);background:linear-gradient(115deg,#07395f 4%,#075487 63%,#00b9a8 64%);border-radius:0 0 94% 0;transform:rotate(-7deg);z-index:-1;box-shadow:7px 7px 0 #fcf8f2}
-.pet-splash::after{content:"";position:absolute;left:-12vw;right:-10vw;bottom:-12vh;height:min(34vh,320px);background:linear-gradient(165deg,#00b9a8 0%,#00b9a8 39%,#075487 43%,#092d50 88%);border-radius:85% 0 0 0;transform:rotate(-7deg);z-index:-1;box-shadow:0 -5px 0 #fcf8f2}
-.pet-splash-content{width:min(78vw,320px);display:flex;flex-direction:column;align-items:center;text-align:center;transform:translateY(-2vh);animation:pet-splash-appear .6s ease both}
-.pet-splash-logo{width:min(78vw,320px);height:auto;display:block;filter:drop-shadow(0 12px 14px rgba(9,45,80,.12));border-radius:23%;background:#fcf8f2}
+.pet-splash::before{content:"";position:absolute;inset:0;z-index:-1;background:#b92bff;opacity:.36;clip-path:ellipse(82% 32% at 0% 0%)}
+.pet-splash::after{content:"";position:absolute;left:-15%;right:-15%;bottom:-16%;height:37%;z-index:-1;background:#39006e;border-radius:80% 0 0 0;transform:rotate(-10deg);box-shadow:0 -32px 0 #7809c4}
+.pet-splash-content{width:min(76vw,340px,55vh);display:flex;flex-direction:column;align-items:center;text-align:center;transform:translateY(-2vh);animation:pet-splash-appear .45s ease both}
+.pet-splash-logo{width:100%;height:auto;display:block;background:none;border-radius:0;filter:none}
 .pet-splash-title,.pet-splash-subtitle{display:none}
-.pet-splash-loader{margin-top:48px;width:45px;height:45px;border:5px solid #d9dedb;border-top-color:#02b9a8;border-right-color:#02b9a8;border-radius:50%;animation:pet-splash-spin .85s linear infinite}
-.pet-splash-loading{margin-top:16px;font:500 16px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:.01em}
+.pet-splash-loading{margin-top:clamp(22px,7vh,66px);font:500 clamp(15px,4vw,19px)/1.4 "DM Sans",system-ui,sans-serif;color:#fff}
+.pet-splash-loader{margin-top:13px;display:flex;gap:12px;align-items:center;justify-content:center}
+.pet-splash-loader i{width:11px;height:11px;display:block;border-radius:50%;background:#d18bff;animation:pet-splash-pulse 1.25s ease-in-out infinite both}
+.pet-splash-loader i:nth-child(2){background:#fff;animation-delay:.19s}
+.pet-splash-loader i:nth-child(3){animation-delay:.38s}
 .pet-splash.is-leaving{opacity:0;transition:opacity .28s ease;pointer-events:none}
-@keyframes pet-splash-spin{to{transform:rotate(360deg)}}
-@keyframes pet-splash-appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(-2vh)}}
-@media(prefers-reduced-motion:reduce){.pet-splash-content,.pet-splash-loader{animation:none}.pet-splash.is-leaving{transition:none}}
+@keyframes pet-splash-pulse{0%,80%,100%{opacity:.55;transform:scale(.8)}40%{opacity:1;transform:scale(1.15)}}
+@keyframes pet-splash-appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(-2vh)}}
+@media(prefers-reduced-motion:reduce){.pet-splash-content,.pet-splash-loader i{animation:none}.pet-splash.is-leaving{transition:none}}

@@ -10,6 +10,7 @@ for(const name of await readdir(root)){
   if(name.endsWith('.html'))await cp(join(root,name),join(out,name));
 }
 await cp(join(root,'assets'),join(out,'assets'),{recursive:true});
+for(const name of ['manifest.webmanifest','sw.js'])await cp(join(root,name),join(out,name));
 // A página antiga redireciona para o novo painel; a cópia completa mora aqui.
 await cp(join(root,'cloudflare','painel-source.html'),join(out,'painel.html'));
 const oldLoad = "async function loadData(file){const response=await fetch(file+'?v=31&at='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('Arquivo indisponível: '+file);return response.json();}";
